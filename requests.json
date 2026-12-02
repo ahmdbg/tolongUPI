@@ -50,8 +50,8 @@
         "jenis": "Desain",
         "deskripsi": "Buatkan desain poster untuk acara MAKRAB RPL 26, ukuran 3x4.5",
         "imbalan": 50000,
-        "status": "open",
-        "penerima": null
+        "status": "taken",
+        "penerima": "ahmadhasan"
     },
     {
         "id": 7,
@@ -68,6 +68,15 @@
         "jenis": "Akademik",
         "deskripsi": "bawakan bolpoin saya yang ketinggalan di kelas, gedung B lantai 5 ruangan 009",
         "imbalan": 35000,
+        "status": "open",
+        "penerima": null
+    },
+    {
+        "id": 9,
+        "pemberi": "hasan",
+        "jenis": "Editing",
+        "deskripsi": "Editkan video dari mumas kemaren",
+        "imbalan": 1000000,
         "status": "open",
         "penerima": null
     }
