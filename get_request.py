@@ -1,59 +1,159 @@
-
 import json
+import os
+
+from rich.console import Console
+from rich.panel import Panel
+from rich.table import Table
+
+
+console = Console()
+
+DB_FILE = os.path.join(
+    os.path.dirname(__file__),
+    "requests.json"
+)
 
 
 def get_request(username):
-    # Membaca database request
-    with open("requests.json", "r") as file:
-        requests = json.load(file)
+    try:
+        with open(DB_FILE, "r", encoding="utf-8") as file:
+            requests = json.load(file)
 
-    # Menampilkan request yang masih tersedia
+    except FileNotFoundError:
+        console.print(
+            Panel(
+                "[yellow]No request database found.[/yellow]",
+                border_style="yellow"
+            )
+        )
+        return
+
+    except json.JSONDecodeError:
+        console.print(
+            Panel(
+                "[bold red]requests.json contains invalid JSON.[/bold red]",
+                border_style="red"
+            )
+        )
+        return
+
     available_requests = []
 
     for request in requests:
-        if request["status"] == "open" and request["pemberi"] != username:
+
+        if (
+            request["status"] == "open"
+            and request["pemberi"] != username
+        ):
             available_requests.append(request)
 
     if not available_requests:
-        print("\nNo requests available.")
+        console.print(
+            Panel(
+                "[yellow]No requests available.[/yellow]\n\n"
+                "There are currently no requests that you can take.",
+                border_style="yellow"
+            )
+        )
         return
 
-    print("\n===== AVAILABLE REQUESTS =====")
+    # --------------------------------------------------
+    # DISPLAY REQUESTS
+    # --------------------------------------------------
+
+    table = Table(
+        title="AVAILABLE REQUESTS",
+        border_style="cyan",
+        show_lines=True
+    )
+
+    table.add_column("ID", justify="center", style="bold cyan")
+    table.add_column("Provider", style="white")
+    table.add_column("Category", style="magenta")
+    table.add_column("Detail", style="white")
+    table.add_column("Reward", justify="right", style="green")
 
     for request in available_requests:
-        print(f"\nID       : {request['id']}")
-        print(f"Provider : {request['pemberi']}")
-        print(f"Category : {request['jenis']}")
-        print(f"Detail   : {request['deskripsi']}")
-        print(f"Reward   : Rp{request['imbalan']:,}")
-        print("-" * 35)
 
-    # Memilih request
+        table.add_row(
+            str(request["id"]),
+            request["pemberi"],
+            request["jenis"],
+            request["deskripsi"],
+            f"Rp{request['imbalan']:,}"
+        )
+
+    console.print(table)
+
     try:
-        request_id = int(input("\nEnter Request ID to get: "))
+        request_id = int(
+            console.input(
+                "\n[bold yellow]Enter Request ID to get:[/bold yellow] "
+            ).strip()
+        )
+
     except ValueError:
-        print("Invalid ID.")
+        console.print(
+            Panel(
+                "[bold red]Invalid ID.[/bold red]",
+                border_style="red"
+            )
+        )
         return
 
-    # Mencari request berdasarkan ID
+    # FIND REQUEST
     for request in requests:
+
         if request["id"] == request_id:
+
+            # Request already taken
             if request["status"] != "open":
-                print("Request is no longer available.")
+                console.print(
+                    Panel(
+                        "[bold yellow]Request is no longer available.[/bold yellow]",
+                        border_style="yellow"
+                    )
+                )
                 return
 
+            # User trying to take own request
             if request["pemberi"] == username:
-                print("You cannot get your own request.")
+                console.print(
+                    Panel(
+                        "[bold red]You cannot get your own request.[/bold red]",
+                        border_style="red"
+                    )
+                )
                 return
 
             request["status"] = "taken"
             request["penerima"] = username
 
-            # Menyimpan perubahan ke database
-            with open("requests.json", "w") as file:
-                json.dump(requests, file, indent=4)
+            # Save changes
+            with open(DB_FILE, "w", encoding="utf-8") as file:
+                json.dump(
+                    requests,
+                    file,
+                    indent=4,
+                    ensure_ascii=False
+                )
 
-            print("\nRequest successfully taken!")
+            console.print(
+                Panel(
+                    "[bold green]Request successfully taken![/bold green]\n\n"
+                    f"[bold]Request ID:[/bold] {request['id']}\n"
+                    f"[bold]Category:[/bold] {request['jenis']}\n"
+                    f"[bold]Reward:[/bold] Rp{request['imbalan']:,}",
+                    border_style="green",
+                    title="Success"
+                )
+            )
+
             return
 
-    print("Request ID not found.")
+    console.print(
+        Panel(
+            "[bold red]Request ID not found.[/bold red]",
+            border_style="red"
+        )
+    )
