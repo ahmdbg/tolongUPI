@@ -23,8 +23,13 @@
         "jenis": "Programming",
         "deskripsi": "Membantu memperbaiki error program Python",
         "imbalan": 30000,
-        "status": "open",
-        "penerima": null
+        "status": "submitted",
+        "penerima": "hasna",
+        "hasil": {
+            "deskripsi": "ppapapap",
+            "file_reference": null,
+            "waktu_submit": "2026-12-11 18:57:48"
+        }
     },
     {
         "id": 4,
@@ -41,8 +46,8 @@
         "jenis": "Akademik",
         "deskripsi": "Membelikan Kertas HVS A4 Satu pack",
         "imbalan": 20000,
-        "status": "open",
-        "penerima": null
+        "status": "taken",
+        "penerima": "hasna"
     },
     {
         "id": 6,
@@ -68,8 +73,8 @@
         "jenis": "Akademik",
         "deskripsi": "bawakan bolpoin saya yang ketinggalan di kelas, gedung B lantai 5 ruangan 009",
         "imbalan": 35000,
-        "status": "open",
-        "penerima": null
+        "status": "taken",
+        "penerima": "hasna"
     },
     {
         "id": 9,
@@ -77,6 +82,24 @@
         "jenis": "Editing",
         "deskripsi": "Editkan video dari mumas kemaren",
         "imbalan": 1000000,
+        "status": "taken",
+        "penerima": "ahmad"
+    },
+    {
+        "id": 10,
+        "pemberi": "hasna",
+        "jenis": "Editing",
+        "deskripsi": "Tolong editkan vide yang sudah aku kirim ke whatsapp",
+        "imbalan": 300000,
+        "status": "open",
+        "penerima": null
+    },
+    {
+        "id": 11,
+        "pemberi": "hasna",
+        "jenis": "Akademik",
+        "deskripsi": "Kerjakan Tugas Latihan PRPL!",
+        "imbalan": 2000,
         "status": "open",
         "penerima": null
     }

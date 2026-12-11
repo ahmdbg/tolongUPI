@@ -77,6 +77,8 @@ def display_created_requests(username, requests):
             status_text = "[bold green]OPEN[/bold green]"
         elif status == "taken":
             status_text = "[bold yellow]TAKEN[/bold yellow]"
+        elif status == "submitted":
+            status_text = "[bold cyan]SUBMITTED[/bold cyan]"
         else:
             status_text = f"[dim]{status.upper()}[/dim]"
 

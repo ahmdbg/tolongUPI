@@ -2,6 +2,7 @@ from login import register, login
 from get_request import get_request
 from post_request import post_request
 from view_request import view_request
+from submit_result import submit_result
 
 from rich.console import Console
 from rich.panel import Panel
@@ -89,7 +90,8 @@ def dashboard(username):
 [bold cyan]1.[/bold cyan] Create Request
 [bold cyan]2.[/bold cyan] View Requests
 [bold cyan]3.[/bold cyan] Get Request
-[bold red]4.[/bold red] Logout
+[bold cyan]4.[/bold cyan] Submit Result
+[bold red]5.[/bold red] Logout
 """
 
         console.print(
@@ -139,8 +141,23 @@ def dashboard(username):
 
             pause()
 
-        # LOGOUT
+        # SUBMIT RESULT
         elif choice == "4":
+            clear_screen()
+
+            console.print(
+                Panel(
+                    "[bold cyan]Submit Result[/bold cyan]",
+                    border_style="cyan"
+                )
+            )
+
+            submit_result(username)
+
+            pause()
+
+        # LOGOUT
+        elif choice == "5":
             clear_screen()
 
             console.print(
@@ -157,7 +174,7 @@ def dashboard(username):
             console.print(
                 Panel(
                     "[bold red]Invalid option.[/bold red]\n"
-                    "Please select 1, 2, 3, or 4.",
+                    "Please select 1, 2, 3, 4, or 5.",
                     border_style="red"
                 )
             )
