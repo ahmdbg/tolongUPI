@@ -102,5 +102,21 @@
         "imbalan": 2000,
         "status": "open",
         "penerima": null
+    },
+    {
+        "id": 12,
+        "pemberi": "daren",
+        "jenis": "Desain",
+        "deskripsi": "testing",
+        "imbalan": 10000,
+        "status": "completed",
+        "penerima": "tester1",
+        "hasil": {
+            "deskripsi": "testing sudah",
+            "file_reference": null,
+            "waktu_submit": "2026-12-14 20:25:16"
+        },
+        "confirmed_by": "daren",
+        "waktu_konfirmasi": "2026-12-14 20:31:12"
     }
 ]
