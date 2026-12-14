@@ -90,7 +90,7 @@ def dashboard(username):
 [bold cyan]1.[/bold cyan] Create Request
 [bold cyan]2.[/bold cyan] View Requests
 [bold cyan]3.[/bold cyan] Get Request
-[bold cyan]4.[/bold cyan] Submit Result
+[bold cyan]4.[/bold cyan] Submit Request
 [bold red]5.[/bold red] Logout
 """
 
@@ -141,13 +141,13 @@ def dashboard(username):
 
             pause()
 
-        # SUBMIT RESULT
+            # SUBMIT REQUEST
         elif choice == "4":
             clear_screen()
 
             console.print(
                 Panel(
-                    "[bold cyan]Submit Result[/bold cyan]",
+                    "[bold cyan]Submit Request[/bold cyan]",
                     border_style="cyan"
                 )
             )
@@ -174,7 +174,7 @@ def dashboard(username):
             console.print(
                 Panel(
                     "[bold red]Invalid option.[/bold red]\n"
-                    "Please select 1, 2, 3, 4, or 5.",
+                    "Please select 1, 2, 3, or 4.",
                     border_style="red"
                 )
             )
