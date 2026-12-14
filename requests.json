@@ -1,0 +1,106 @@
+[
+    {
+        "id": 1,
+        "pemberi": "nathanael",
+        "jenis": "Desain",
+        "deskripsi": "Membuat desain poster kegiatan kampus",
+        "imbalan": 25000,
+        "status": "taken",
+        "penerima": "daren"
+    },
+    {
+        "id": 2,
+        "pemberi": "amos",
+        "jenis": "Akademik",
+        "deskripsi": "Membantu merapikan dokumen tugas Word",
+        "imbalan": 15000,
+        "status": "taken",
+        "penerima": "daren"
+    },
+    {
+        "id": 3,
+        "pemberi": "budi",
+        "jenis": "Programming",
+        "deskripsi": "Membantu memperbaiki error program Python",
+        "imbalan": 30000,
+        "status": "submitted",
+        "penerima": "hasna",
+        "hasil": {
+            "deskripsi": "ppapapap",
+            "file_reference": null,
+            "waktu_submit": "2026-12-11 18:57:48"
+        }
+    },
+    {
+        "id": 4,
+        "pemberi": "sarah",
+        "jenis": "Editing",
+        "deskripsi": "Mengedit video dokumentasi kegiatan",
+        "imbalan": 50000,
+        "status": "taken",
+        "penerima": "andi"
+    },
+    {
+        "id": 5,
+        "pemberi": "hasan",
+        "jenis": "Akademik",
+        "deskripsi": "Membelikan Kertas HVS A4 Satu pack",
+        "imbalan": 20000,
+        "status": "taken",
+        "penerima": "hasna"
+    },
+    {
+        "id": 6,
+        "pemberi": "hasan",
+        "jenis": "Desain",
+        "deskripsi": "Buatkan desain poster untuk acara MAKRAB RPL 26, ukuran 3x4.5",
+        "imbalan": 50000,
+        "status": "taken",
+        "penerima": "ahmadhasan"
+    },
+    {
+        "id": 7,
+        "pemberi": "hasan",
+        "jenis": "Programming",
+        "deskripsi": "Jokiin tugas daspro: bikin Tugas bersama semester satu",
+        "imbalan": 100000,
+        "status": "taken",
+        "penerima": "adi"
+    },
+    {
+        "id": 8,
+        "pemberi": "adi",
+        "jenis": "Akademik",
+        "deskripsi": "bawakan bolpoin saya yang ketinggalan di kelas, gedung B lantai 5 ruangan 009",
+        "imbalan": 35000,
+        "status": "taken",
+        "penerima": "hasna"
+    },
+    {
+        "id": 9,
+        "pemberi": "hasan",
+        "jenis": "Editing",
+        "deskripsi": "Editkan video dari mumas kemaren",
+        "imbalan": 1000000,
+        "status": "taken",
+        "penerima": "ahmad"
+    },
+    {
+        "id": 10,
+        "pemberi": "hasna",
+        "jenis": "Editing",
+        "deskripsi": "Tolong editkan vide yang sudah aku kirim ke whatsapp",
+        "imbalan": 300000,
+        "status": "open",
+        "penerima": null
+    },
+    {
+        "id": 11,
+        "pemberi": "hasna",
+        "jenis": "Akademik",
+        "deskripsi": "Kerjakan Tugas Latihan PRPL!",
+        "imbalan": 2000,
+        "status": "open",
+        "penerima": null
+    }
+]
