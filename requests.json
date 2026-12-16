@@ -82,8 +82,15 @@
         "jenis": "Editing",
         "deskripsi": "Editkan video dari mumas kemaren",
         "imbalan": 1000000,
-        "status": "taken",
-        "penerima": "ahmad"
+        "status": "completed",
+        "penerima": "ahmad",
+        "hasil": {
+            "deskripsi": "udah aku kirim ke WA ya",
+            "file_reference": null,
+            "waktu_submit": "2026-12-16 18:17:39"
+        },
+        "confirmed_by": "hasan",
+        "waktu_konfirmasi": "2026-12-16 18:17:57"
     },
     {
         "id": 10,
