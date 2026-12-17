@@ -1,7 +1,9 @@
 
 import json
 import os
+from datetime import datetime
 
+from invoice import display_invoice
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -108,7 +110,6 @@ def display_created_requests(username, requests):
         return
 
     for request in created:
-
         status = request.get("status", "unknown")
 
         table.add_row(
@@ -132,7 +133,7 @@ def display_accepted_requests(username, requests):
     )
 
     table.add_column("ID", justify="center", style="bold cyan")
-    table.add_column("Provider", style="white")
+    table.add_column("Requester", style="white")
     table.add_column("Category", style="magenta")
     table.add_column("Description")
     table.add_column("Reward", justify="right", style="green")
@@ -153,7 +154,6 @@ def display_accepted_requests(username, requests):
         return
 
     for request in accepted:
-
         status = request.get("status", "unknown")
 
         table.add_row(
@@ -166,6 +166,55 @@ def display_accepted_requests(username, requests):
         )
 
     console.print(table)
+
+
+
+
+def display_provider_invoices(username, requests):
+    """Allow service providers to view completed invoices."""
+
+    console.print()
+
+    console.print(
+        Panel(
+            "[bold green]INVOICE LOOKUP[/bold green]\n"
+            "[dim]Enter the Request ID of your completed work.[/dim]",
+            border_style="green"
+        )
+    )
+
+    if not Confirm.ask(
+        "\n[bold yellow]Would you like to view an invoice?[/bold yellow]",
+        default=False
+    ):
+        return
+
+    request_id = console.input(
+        "\n[bold cyan]Enter Request ID: [/bold cyan]"
+    ).strip()
+
+    selected = next(
+        (
+            request for request in requests
+            if str(request.get("id")) == request_id
+            and request.get("penerima") == username
+        ),
+        None
+    )
+
+    if selected is None:
+        console.print(
+            "[bold red]Request not found or does not belong to you.[/bold red]"
+        )
+        return
+
+    if selected.get("status") != "completed":
+        console.print(
+            "[bold yellow]This request has not been completed yet.[/bold yellow]"
+        )
+        return
+
+    display_invoice(selected)
 
 
 
@@ -237,7 +286,7 @@ def confirm_submitted_request(username, requests):
         return
 
     # Display submitted result
-    result = selected.get("hasil", {})
+    result = selected.get("hasil") or {}
 
     console.print(
         Panel(
@@ -264,10 +313,9 @@ def confirm_submitted_request(username, requests):
         )
         return
 
+    # Update request status
     selected["status"] = "completed"
     selected["confirmed_by"] = username
-
-    from datetime import datetime
 
     selected["waktu_konfirmasi"] = datetime.now().strftime(
         "%Y-%m-%d %H:%M:%S"
@@ -282,7 +330,13 @@ def confirm_submitted_request(username, requests):
             )
         )
 
+        # Display invoice to the requester
+        display_invoice(selected)
+
+
+
 def view_request(username):
+    """Main function for viewing requests and invoices."""
 
     console.clear()
 
@@ -307,6 +361,9 @@ def view_request(username):
 
     # Allow requester to confirm submitted results
     confirm_submitted_request(username, requests)
+
+    # Display provider invoice lookup
+    display_provider_invoices(username, requests)
 
     console.input(
         "\n[dim]Press Enter to return to dashboard...[/dim]"

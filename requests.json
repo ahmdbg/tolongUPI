@@ -114,8 +114,8 @@
         "jenis": "Akademik",
         "deskripsi": "Kerjakan Tugas Latihan PRPL!",
         "imbalan": 2000,
-        "status": "open",
-        "penerima": null
+        "status": "taken",
+        "penerima": "user1"
     },
     {
         "id": 12,
@@ -135,18 +135,98 @@
     },
     {
         "id": 13,
-        "pemberi": "ahmad",
+        "pemberi": "tester2",
+        "jenis": "Desain",
+        "deskripsi": "testing",
+        "imbalan": 100000,
+        "status": "completed",
+        "penerima": "tester1",
+        "hasil": {
+            "deskripsi": "testing selesai",
+            "file_reference": null,
+            "waktu_submit": "2026-12-14 20:40:16"
+        },
+        "confirmed_by": "tester2",
+        "waktu_konfirmasi": "2026-12-14 20:40:51"
+    },
+    {
+        "id": 14,
+        "pemberi": "user1",
+        "jenis": "Desain",
+        "deskripsi": "menggambar poster",
+        "imbalan": 20000,
+        "status": "completed",
+        "penerima": "daren",
+        "hasil": {
+            "deskripsi": "request sudah selesai",
+            "file_reference": null,
+            "waktu_submit": "2026-12-17 13:31:26"
+        },
+        "confirmed_by": "user1",
+        "waktu_konfirmasi": "2026-12-17 13:32:03"
+    },
+    {
+        "id": 15,
+        "pemberi": "user1",
         "jenis": "Editing",
-        "deskripsi": "Editkan foto yang saya kirimkan di wa",
+        "deskripsi": "testing invoice",
         "imbalan": 10000,
         "status": "completed",
-        "penerima": "hasna",
+        "penerima": "daren",
         "hasil": {
-            "deskripsi": "sudah yaa",
+            "deskripsi": "testing invoice",
             "file_reference": null,
-            "waktu_submit": "2026-12-16 22:25:39"
+            "waktu_submit": "2026-12-17 13:51:08"
         },
-        "confirmed_by": "ahmad",
-        "waktu_konfirmasi": "2026-12-16 22:26:13"
+        "confirmed_by": "user1",
+        "waktu_konfirmasi": "2026-12-17 13:51:47"
+    },
+    {
+        "id": 16,
+        "pemberi": "daren",
+        "jenis": "Desain",
+        "deskripsi": "testing invoice 2",
+        "imbalan": 10000,
+        "status": "completed",
+        "penerima": "user1",
+        "hasil": {
+            "deskripsi": "testing invoice 2",
+            "file_reference": null,
+            "waktu_submit": "2026-12-17 13:57:53"
+        },
+        "confirmed_by": "daren",
+        "waktu_konfirmasi": "2026-12-17 13:58:07"
+    },
+    {
+        "id": 17,
+        "pemberi": "daren",
+        "jenis": "Editing",
+        "deskripsi": "testing invoice 3",
+        "imbalan": 10000,
+        "status": "completed",
+        "penerima": "user1",
+        "hasil": {
+            "deskripsi": "testing invoice 3",
+            "file_reference": null,
+            "waktu_submit": "2026-12-17 14:00:57"
+        },
+        "confirmed_by": "daren",
+        "waktu_konfirmasi": "2026-12-17 14:01:10"
+    },
+    {
+        "id": 18,
+        "pemberi": "daren",
+        "jenis": "Desain",
+        "deskripsi": "a",
+        "imbalan": 10000,
+        "status": "completed",
+        "penerima": "user1",
+        "hasil": {
+            "deskripsi": "testing",
+            "file_reference": null,
+            "waktu_submit": "2026-12-17 14:18:47"
+        },
+        "confirmed_by": "daren",
+        "waktu_konfirmasi": "2026-12-17 14:19:07"
     }
 ]

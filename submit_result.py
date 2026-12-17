@@ -18,6 +18,7 @@ def submit_result(username):
         print("Error: Invalid JSON database.")
         return
 
+
     # Find requests taken by the current student
     my_requests = [
         request for request in requests
