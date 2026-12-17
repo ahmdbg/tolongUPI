@@ -5,18 +5,18 @@ description: "Framework-agnostic design rules for web and mobile app implementat
 # ─── Colors ───────────────────────────────────────────────
 colors:
   # Brand
-  primary:       "#e11d48"
-  primaryStrong: "#831843"
-  primarySoft:   "#fecdd3"
-  accent:        "#e11d48"
+  primary:       "#8e7cc3"
+  primaryStrong: "#4c4580"
+  primarySoft:   "#e1d7f0"
+  accent:        "#8e7cc3"
 
   # Surfaces
-  surface:       "#fff1f2"
-  surfaceMuted:  "#fecdd3"
+  surface:       "#fbf8ff"
+  surfaceMuted:  "#f0eaf8"
 
   # Text & Border
-  text:          "#4c0519"
-  border:        "#9f1239"
+  text:          "#2f2a55"
+  border:        "#6d63a7"
 
   # Feedback
   success:       "#16A34A"
@@ -95,118 +95,103 @@ This file is a portable design skill. Any AI or engineer should be able to read 
 7. Verify desktop and mobile before finishing.
 
 ## Visual Direction
-- Color direction: Rose - Warm vivid accent.
+- Color direction: Lavender - Soft creative calm.
 - Typography direction: Interface Serif - Elegant product copy.
-- Style direction: Liquid Glass - Floating translucent material with lens-like refraction, soft glow, and adaptive chrome
-- References: Apple Liquid Glass, visionOS controls, iOS widget glass, immersive travel hero overlays, smart home floating panels, dark glossy liquid hero surfaces, layered glass filter/overlay/specular construction.
-- Visual style: Rose color direction, Interface Serif typography, Liquid Glass style.
+- Style direction: Bento - Hero-led modular cards with product-focused hierarchy
+- References: Bento SaaS hero sections, macOS product cards, Apple feature grids.
+- Visual style: Lavender color direction, Interface Serif typography, Bento style.
 
-## Style System: Liquid Glass
-Use Liquid Glass to make the interface feel like translucent adaptive material suspended over an immersive background. The style is defined by lens refraction, frosted depth, pill geometry, soft edge highlights, subtle glow, floating controls, and glass widgets that bend light without hiding the content. It works best for premium product pages, travel and media experiences, smart-home dashboards, command surfaces, app chrome, and interfaces where the background can carry atmosphere. It must feel tactile and alive, but never become an empty glass demo.
+## Style System: Bento
+Use Bento to turn a product page into a composed system of strong hero modules, purposeful cards, media previews, metrics, and feature blocks. The target is a modern product interface: one memorable first-viewport module, then a grid of varied cards that make the product easier to understand. Bento is not a generic equal-card grid and it must never remove real content.
 
 ### Layout Rules
-- start from an atmospheric base: a photo, dark depth field, soft gradient, product scene, or calm textured surface that gives glass something to refract.
-- place glass as floating chrome and overlays, not as the entire layout: nav bars, profile pills, control clusters, media cards, destination cards, smart-home widgets, command palettes, and focused CTA capsules.
-- compose the first viewport with a real content anchor first, then layer one to three glass surfaces around it; the glass should frame the story rather than replace it.
-- use capsule and liquid-rounded silhouettes for controls, floating widgets, and status panels; use larger soft rounded rectangles for cards and content modules.
-- use one oversized irregular glossy lens or blob only when the hero needs a dramatic focal material; keep surrounding navigation and CTAs clean so the hero does not become chaotic.
-- let important glass elements overlap the background or sit partially over media, but keep text on controlled tints with enough contrast.
-- create depth with an explicit layer model: background scene, glass filter/refraction layer, translucent overlay tint, specular highlight layer, rim shadow, and foreground content.
-- use dotted light fields, faint grid lines, glow trails, or specular streaks only as secondary atmosphere behind content.
-- on mobile and narrow panels, simplify floating layers into fewer stacked glass surfaces so controls do not cover headings, CTAs, forms, or navigation.
+- start with a dominant hero module in the first viewport that contains the main headline, value proposition, primary CTA, and strongest product media when available.
+- use a responsive 12-column desktop grid with intentional spans such as 12, 8, 6, and 4 columns; never make every module the same size.
+- compose the first screen like a product bento: one large hero tile plus two to four supporting cards for proof, metrics, features, media, or secondary actions.
+- use an expressive product path when the project has strong imagery: one saturated or media-led hero tile, then calmer supporting cards.
+- use a macOS minimal path when the project is tool-like or content-heavy: soft neutral page background, clean elevated cards, hairline borders, and generous whitespace.
+- group related content into sections before styling them as cards; every card should belong to a clear product story.
+- allow asymmetric desktop layouts, then collapse to a single-column mobile flow that preserves the original content order.
+- reserve full-width bands for major story moments such as hero, product overview, pricing, testimonials, or final CTA.
 
 ### Component Patterns
-- each glass component needs a clear material recipe: backdrop blur, translucent fill, rim border, inner white highlight, soft dark shadow, and optional colored glow.
-- large liquid hero objects can use an irregular blob silhouette with bright rim lighting, smoky internal gradients, and subtle distortion behind the main headline.
-- use refractive pills for primary controls: rounded capsule, thin bright border, soft inner shine, centered label, and a small icon or arrow when it clarifies action.
-- use glass widgets for compact controls: toggles, media controls, profile chips, status badges, lock controls, camera controls, volume pills, and floating quick actions.
-- travel, gallery, and media cards can sit over imagery with a darker glass tint near the bottom so titles, metadata, and prices remain readable.
-- primary CTAs should be the cleanest and brightest glass object in the view, not just another translucent card.
-- interactive states should feel material: hover brightens the rim and tint, active compresses or darkens slightly, focus-visible adds an unmistakable ring above the glass.
-- use specular streaks, edge glow, and liquid highlights only on selected, hovered, or hero-level surfaces; too many highlights make the UI noisy.
-- separate implementation hooks for glass effects when possible: filter for blur/refraction, overlay for tint, specular for highlight, and content for readable text and controls.
-- forms, tables, and long reading areas need solid or lightly tinted surfaces; do not put dense content on highly refractive glass.
-- dialogs, command palettes, menus, and sheets need stronger tint and contrast than decorative widgets because they interrupt the workflow.
-- provide non-blur fallbacks with solid translucent colors for browsers, devices, or reduced-transparency contexts where backdrop-filter is unavailable.
+- each card needs one clear role: hero, feature, metric, media preview, testimonial, process step, integration, pricing, CTA, or status.
+- hero cards need oversized but readable heading text, short supporting copy, one primary CTA path, and product media or a strong visual anchor when available.
+- feature cards should use a consistent anatomy: small label or icon, clear title, short copy, optional media, and one action only when it helps.
+- metric cards should make the number large and scannable, with the explanation close enough that the metric is not decorative.
+- media cards should show real product screenshots, interface previews, photos, or meaningful illustrations; do not replace real media with empty placeholders.
+- use card emphasis levels: primary hero tile, large feature cards, medium information cards, and compact utility cards.
+- align card internals consistently with predictable padding, title placement, media ratio, and action location.
+- avoid nesting cards inside cards; use internal sections, dividers, chips, or spacing instead.
 
 ### Existing Project Refactor Rules
-- inventory the current interface first: background media, hero, navigation, CTAs, cards, widgets, dialogs, forms, routes, and stateful controls.
-- preserve all existing content, routes, media, CTAs, forms, data logic, and section order unless the user explicitly asks for structural changes.
-- convert only the surfaces that naturally benefit from glass first: navigation, floating toolbars, hero CTAs, bottom bars, profile chips, selected cards, media overlays, and modal chrome.
-- if the current page has no atmospheric background, create a restrained gradient, product media area, or depth field before adding translucent overlays.
-- if the current hero already has a strong brand mark or headline, place the liquid object behind it as an optical material layer rather than covering or replacing the brand.
-- when applying to image-heavy pages, add dark or light scrims behind text instead of relying on blur alone.
-- when applying to existing dark UI, replace low-opacity gray text with clearer foreground tokens before adding glass layers.
-- when applying to existing light UI, strengthen the glass rim, shadow, and tint so white surfaces do not disappear.
-- if a screen is dense with data, docs, or forms, keep most content solid and reserve liquid glass for chrome, filters, toolbar actions, and selected states.
-- after each material change, verify that every original heading, CTA, icon, form field, image, and section is still visible and reachable.
+- inventory the existing page first: navigation, hero, headline, CTAs, media, features, stats, testimonials, pricing, forms, and footer.
+- preserve every existing section and map it to a Bento module, a group of modules, or a full-width story section.
+- do not reduce an existing page to a navbar plus empty background; missing hero content is a failed refactor.
+- do not replace a real hero with a decorative grid; the hero must still communicate the product value and action path.
+- convert repeated items into a Bento grid only after confirming every original item remains present.
+- if a current section is content-heavy, improve hierarchy with larger lead cards and smaller supporting cards instead of deleting copy.
+- when restyling an existing page, patch structure and classes section by section instead of regenerating the whole file.
+- if a section cannot become a card without losing meaning, keep it as a full-width section and apply Bento spacing, surfaces, and hierarchy.
 
 ### Spacing Rules
-- use 10px to 14px padding for tiny floating widgets, 12px to 18px for pill controls, 18px to 28px for cards, and 32px or more for hero glass modules.
-- keep at least 10px to 16px between adjacent translucent layers so rims, shadows, and refraction edges can be read.
-- use large radius for liquid objects: full pills for controls, 18px to 32px for widgets, and softer organic corners for hero overlays.
-- oversized liquid blobs need generous breathing room around their rim; do not crop the glow tightly unless the crop is an intentional full-bleed hero effect.
-- avoid edge-to-edge glass unless it is navigation chrome; glass needs surrounding negative space to feel suspended.
-- keep alignment precise even when shapes feel fluid; drifting glass objects still need a consistent optical grid.
-- use stable dimensions for nav bars, pills, toggles, widgets, cards, and badges so hover, loading, or selected states do not shift layout.
-- do not stack glass inside glass repeatedly; use one strong shell plus inner dividers, icons, labels, or tint shifts.
+- use tighter spacing inside compact modules and more generous spacing around hero or feature modules.
+- use a page container around 1120px to 1280px on desktop unless the existing layout already defines a better max width.
+- keep grid gaps consistent, usually 12px to 24px depending on density and viewport size.
+- keep card padding on the token scale: compact 12px, standard 16px, feature 24px, spacious 32px to 48px.
+- use softened card radius consistently; compact cards can be tighter, while large hero and media cards can be more rounded when the target aesthetic is product-led or macOS-like.
+- keep gutters consistent across each grid area, then vary card size and content weight rather than random margins.
+- use whitespace to separate groups before adding extra border lines or decorative effects.
 
 ### Visual Hierarchy Rules
-- make the background cinematic but subordinate: it should create depth while the content and controls remain the readable foreground.
-- use the strongest rim light, glow, and refraction on the primary CTA, selected control, active widget, or hero glass object.
-- keep primary text, prices, form values, errors, and navigation labels on the most stable and highest-contrast glass layer.
-- use floating secondary widgets to imply spatial depth, but keep them smaller and lower contrast than the main task path.
-- let typography, placement, and control role define hierarchy before liquid material effects.
-- keep one dominant material moment per view, such as a hero CTA capsule, floating dock, smart-home control cluster, command palette, or featured media card.
-- when using a dark glossy hero lens, keep the headline, primary CTA, and core value proposition brighter and sharper than the material distortion.
-- make focus rings, error states, destructive actions, and loading states visually sit above blur, glow, and refraction.
+- use scale, contrast, media, and placement to make the primary module obvious within three seconds.
+- avoid making all cards identical; equal cards produce a generic card grid, not Bento.
+- give media, screenshots, illustrations, and metrics enough visual weight to break text monotony.
+- keep most surfaces calm and let only one or two modules carry strong visual intensity.
+- use accent treatment sparingly for primary actions, active modules, badges, selected states, or the hero focal point.
+- make body copy readable before adding blur, gradients, shadows, or decorative layers.
+- keep navigation visually quiet so the bento composition, not the header, owns the page hierarchy.
 
 ### Style Anti-patterns
-- replace page content with empty shiny backgrounds, decorative blobs, or glass panels with no product role.
-- place important copy directly over uncontrolled imagery, high blur, bright glow, or moving highlights.
-- animate glass effects constantly without reduced-motion support.
-- use liquid glass everywhere until all surfaces have the same importance.
-- rely on opacity alone to create glass without borders, tint, fallback, shadow, or contrast checks.
-- turn the design into a generic card grid; Liquid Glass should feel like floating material and adaptive chrome, not Bento.
-- put a glossy blob in front of important text, controls, or product media unless it is acting as a readable backing layer.
-- use glass for dense data tables, long forms, or documentation blocks when a solid surface would be clearer.
-- let floating glass controls cover content on mobile or small desktop sidebars.
+- turn every section into a same-sized card grid.
+- remove hero text, CTAs, media, forms, pricing, testimonials, or navigation to make room for decorative modules.
+- use Bento as a purely visual background treatment with little or no product content.
+- create empty cards, lorem ipsum blocks, fake metrics, or generic placeholders when real content exists.
+- nest cards inside cards or stack too many bordered containers.
+- make all modules intense, saturated, blurred, or oversized at the same time.
 
 ### Style Checklist
-- the page still contains all original content, CTAs, media, navigation, forms, and stateful controls.
-- the design has an atmospheric background or depth field that gives glass material something to refract.
-- complex liquid effects are separated into filter, overlay, specular, and content layers or an equivalent maintainable structure.
-- liquid glass appears on meaningful chrome, controls, widgets, media overlays, or product surfaces, not as empty decoration.
-- every glass surface has a readable boundary through tint, rim border, inner highlight, shadow, or glow.
-- text remains readable against the final rendered material on desktop and mobile.
-- primary actions, focus-visible rings, selected states, and errors are stronger than decorative highlights.
-- reduced-motion, non-blur, and solid-color fallbacks keep the design usable.
-- floating controls do not cover important content or block touch targets.
-- the result feels premium, fluid, refractive, and adaptive without sacrificing scannability or task flow.
+- the first viewport has one dominant hero module with headline, value proposition, CTA, and product media or a strong visual anchor.
+- every original section is still represented after the refactor.
+- cards have varied roles and sizes instead of identical repeated rectangles.
+- the page includes supporting modules such as feature, metric, media, testimonial, pricing, or CTA cards when that content exists.
+- the hero still communicates product value and contains the original CTA path.
+- the result reads as either expressive product Bento or macOS minimal Bento, not a plain list of cards.
+- mobile layout preserves content order and avoids cramped two-column cards.
 
 ## Design Tokens
 Use semantic tokens first. Raw values from frontmatter are source values, not permission to scatter hex codes or one-off sizes through implementation.
 
 ### Color
-- Primary action color: #e11d48.
-- Strong primary: #831843. Use for high-emphasis text, selected state, or strong borders.
-- Soft primary: #fecdd3. Use for subtle surfaces, selected backgrounds, or calm highlights.
-- Surface: #fff1f2.
-- Muted surface: #fecdd3.
-- Text: #4c0519.
-- Border: #9f1239.
+- Primary action color: #8e7cc3.
+- Strong primary: #4c4580. Use for high-emphasis text, selected state, or strong borders.
+- Soft primary: #e1d7f0. Use for subtle surfaces, selected backgrounds, or calm highlights.
+- Surface: #fbf8ff.
+- Muted surface: #f0eaf8.
+- Text: #2f2a55.
+- Border: #6d63a7.
 - Success, warning, and danger are semantic states. Pair them with labels, icons, or position; never rely on color alone.
 - When moving from a dark theme to a light or warm theme, update inherited light text classes such as white, muted-white, or low-opacity foregrounds.
 - Do not apply one warm/cream/brown palette across the entire page without contrast, hierarchy, and content anchors.
 
 ### Text Selection
-- Use this style-specific `::selection` treatment for Liquid Glass. It should follow the selected color tokens and stay readable.
+- Use this style-specific `::selection` treatment for Bento. It should follow the selected color tokens and stay readable.
 ```css
-/* Liquid Glass selection: soft lens glow. */
+/* Bento selection: solid module highlight. */
 ::selection {
-  background-color: #fecdd3;
-  color: #4c0519;
-  text-shadow: 0 0 12px #e11d48;
+  background-color: #4c4580;
+  color: #fbf8ff;
+  text-shadow: none;
 }
 ```
 - If the selected color changes, keep the same style behavior but re-check text/background contrast.
@@ -276,15 +261,12 @@ Clear, concise, implementation-focused, low-jargon, and helpful without being de
 - define default, hover, active, focus-visible, disabled, loading, success, and error states.
 - design mobile-first, then enhance for tablet and desktop density.
 - keep implementation guidance portable across React, Vue, Svelte, plain HTML/CSS, and mobile UI stacks.
-- use liquid glass for purposeful floating chrome, premium controls, media overlays, smart widgets, and high-value interaction surfaces.
-- preserve original content and improve the visual layer around it instead of replacing sections with empty material panels.
-- combine tint, blur, rim border, inner highlight, shadow, and subtle glow so every surface has a readable boundary.
-- use immersive backgrounds intentionally: product imagery, travel photos, soft depth gradients, or controlled dark fields.
-- use explicit filter, overlay, specular, and content layers when building complex liquid glass so the effect can be tuned without harming readability.
-- provide solid readable fallbacks for blur, transparency, reduced motion, and reduced transparency.
-- verify rendered contrast after every opacity, blur, background, or highlight change.
-- use subtle responsive motion between 160ms and 260ms when it clarifies interaction state.
-- prefer fewer stronger glass objects over many weak translucent fragments.
+- build a first viewport with one dominant product story and supporting Bento modules.
+- use modular regions with clear grouping, varied spans, and consistent card anatomy.
+- preserve content while improving grouping, hierarchy, and scan speed.
+- use real screenshots, photos, metrics, or interface previews when the project already provides them.
+- choose either an expressive hero-led Bento or a macOS-like minimal Bento based on the product context.
+- use Bento cards to clarify product value, not to hide copy.
 
 ## Rules: Don't
 - use low-contrast text, hidden focus indicators, or color-only state communication.
@@ -293,15 +275,12 @@ Clear, concise, implementation-focused, low-jargon, and helpful without being de
 - mix unrelated visual metaphors in the same screen.
 - depend on framework-specific component names in design rules.
 - add decorative motion without reduced-motion fallbacks.
-- replace page content with empty shiny backgrounds, decorative blobs, or glass panels with no product role.
-- place important copy directly over uncontrolled imagery, high blur, bright glow, or moving highlights.
-- animate glass effects constantly without reduced-motion support.
-- use liquid glass everywhere until all surfaces have the same importance.
-- rely on opacity alone to create glass without borders, tint, fallback, shadow, or contrast checks.
-- turn the design into a generic card grid; Liquid Glass should feel like floating material and adaptive chrome, not Bento.
-- put a glossy blob in front of important text, controls, or product media unless it is acting as a readable backing layer.
-- use glass for dense data tables, long forms, or documentation blocks when a solid surface would be clearer.
-- let floating glass controls cover content on mobile or small desktop sidebars.
+- turn every section into a same-sized card grid.
+- remove hero text, CTAs, media, forms, pricing, testimonials, or navigation to make room for decorative modules.
+- use Bento as a purely visual background treatment with little or no product content.
+- create empty cards, lorem ipsum blocks, fake metrics, or generic placeholders when real content exists.
+- nest cards inside cards or stack too many bordered containers.
+- make all modules intense, saturated, blurred, or oversized at the same time.
 
 ## AI Implementation Checklist
 - Read this file before changing UI, layout, component styling, or interaction behavior.
