@@ -82,8 +82,15 @@
         "jenis": "Editing",
         "deskripsi": "Editkan video dari mumas kemaren",
         "imbalan": 1000000,
-        "status": "taken",
-        "penerima": "ahmad"
+        "status": "completed",
+        "penerima": "ahmad",
+        "hasil": {
+            "deskripsi": "udah aku kirim ke WA ya",
+            "file_reference": null,
+            "waktu_submit": "2026-12-16 18:17:39"
+        },
+        "confirmed_by": "hasan",
+        "waktu_konfirmasi": "2026-12-16 18:17:57"
     },
     {
         "id": 10,
@@ -91,8 +98,15 @@
         "jenis": "Editing",
         "deskripsi": "Tolong editkan vide yang sudah aku kirim ke whatsapp",
         "imbalan": 300000,
-        "status": "open",
-        "penerima": null
+        "status": "completed",
+        "penerima": "ahmdbg1",
+        "hasil": {
+            "deskripsi": "Sudah saya kirim link drive nya ke WA ya",
+            "file_reference": "https://drive.google.com/drive/folders/1ALtw3Hp7QQXuJYBFL9Wwr0VBiA9ccUUx",
+            "waktu_submit": "2026-12-17 09:01:31"
+        },
+        "confirmed_by": "hasna",
+        "waktu_konfirmasi": "2026-12-17 09:09:12"
     },
     {
         "id": 11,
